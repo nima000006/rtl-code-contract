@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>RTL Code Contract</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><div class="logo" aria-hidden="true">01</div><div><div class="kicker" data-i18n="kicker">آزمایشگاه کوچک فرانت‌اند</div><h1>RTL Code Contract</h1></div></div>
+      <button id="language" type="button" lang="en">English</button>
+    </header>
+    <section class="intro">
+      <h2 data-i18n="headline">کدها فقط عدد نیستند.</h2>
+      <p data-i18n="intro">نمونه‌های ساختگی را از دید یک فرم راست‌چین، اعتبارسنجی ASCII و قرارداد نهایی API مقایسه کنید.</p>
+      <p class="notice" data-i18n="notice">فقط کدهای آزمایشی؛ هرگز از کد واقعی پیامک، رمز یا کد ورود استفاده نکنید. داده‌ها فقط در همین تب‌اند.</p>
+    </section>
+    <div class="controls">
+      <label for="width" data-i18n="length">طول مورد انتظار</label>
+      <select id="width" dir="ltr"><option>4</option><option selected>6</option><option>8</option></select>
+      <button id="reset" type="button" data-i18n="reset">پاک کردن</button>
+    </div>
+    <div class="cards">
+      <section class="card" aria-labelledby="entry-heading">
+        <h2 id="entry-heading" data-i18n="entry">ورودی آزمایشی</h2>
+        <label for="mock-code" data-i18n="codeLabel">پیش‌نویس ساختگی</label>
+        <input id="mock-code" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" dir="ltr" aria-describedby="hint state" placeholder="۰۱۲۳۴۵">
+        <p id="hint" class="muted" data-i18n="hint">اعداد فارسی، عربی و لاتین؛ فاصله و خط تیره پذیرفته می‌شود. هیچ ارسال خودکاری انجام نمی‌شود.</p>
+        <div class="slots" id="slots" dir="ltr" aria-hidden="true"></div>
+        <p id="state" class="status" role="status" aria-live="polite"></p>
+        <div id="examples" class="examples" aria-label="Synthetic fixtures"></div>
+      </section>
+      <section class="card" aria-labelledby="compare-heading">
+        <h2 id="compare-heading" data-i18n="compare">مقایسه قراردادها</h2>
+        <div class="metric"><span data-i18n="ascii">ورودی محدود به ASCII</span><output id="ascii" dir="ltr"></output></div>
+        <div class="metric"><span data-i18n="normalized">قرارداد ورودی بومی</span><output id="canonical" dir="ltr"></output></div>
+        <p class="muted" data-i18n="contractHint">کد کامل به‌صورت رشته تولید می‌شود، نه Number؛ صفر ابتدایی حفظ می‌شود. پیش‌نویس ناقص یا نامعتبر هیچ مقدار نهایی ندارد.</p>
+        <p class="note" data-i18n="noNative">این ابزار آزمایش احراز هویت نیست؛ ارسال پیامک، API، WebOTP و تکمیل خودکار دستگاه عمداً ندارد.</p>
+      </section>
+    </div>
+    <section class="card suite" aria-labelledby="suite-title">
+      <div class="suite-heading"><div><h2 id="suite-title" data-i18n="suite">ماتریس آزمون</h2><p class="muted" data-i18n="suiteDesc">نمونه‌ها ساختگی هستند. روی هر ردیف کلیک کنید تا در فرم بالا مشاهده شود.</p></div><output id="score"></output></div>
+      <div class="table-wrap" role="region" aria-labelledby="suite-title" tabindex="0">
+        <table>
+          <thead><tr><th scope="col" data-i18n="test">آزمایش</th><th scope="col" data-i18n="sample">نمونه</th><th scope="col">ASCII</th><th scope="col" data-i18n="contract">قرارداد</th><th scope="col" data-i18n="result">نتیجه</th></tr></thead>
+          <tbody id="matrix"></tbody>
+        </table>
+      </div>
+      <button type="button" id="download" data-i18n="download">دانلود گزارش نمونه‌ها (JSON)</button>
+    </section>
+    <footer><span data-i18n="footer">بدون سرور، بدون ذخیره‌سازی محلی، بدون جمع‌آوری اطلاعات.</span><span>v0.1.0 / synthetic QA</span></footer>
+  </main>
+  <script type="module">/*APP*/</script>
+</body>
+</html>

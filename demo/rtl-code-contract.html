@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>RTL Code Contract</title>
+  <style>:root{color-scheme:light dark;--bg:#edf3f5;--surface:#fff;--text:#142830;--muted:#425f68;--accent:#116b6a;--line:#c7d8db;--good:#086140;--bad:#a83d22;--note:#e8f4ef;--warn:#fff6e3;--warn-text:#65460a;font-family:Tahoma,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#101e24;--surface:#1a3039;--text:#e6f4f4;--muted:#afc5ce;--accent:#70d5ce;--line:#36535e;--good:#8af0b4;--bad:#ffa48c;--note:#24433d;--warn:#493e24;--warn-text:#ffe0a2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.55}
+main{width:min(1120px,100%);margin-inline:auto;padding:clamp(16px,4vw,36px)}
+header,.brand,.controls,.suite-heading,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.suite-heading,footer{justify-content:space-between}
+.brand{gap:12px;min-width:0} .logo{width:44px;height:44px;border-radius:12px;background:var(--accent);color:var(--surface);display:grid;place-items:center;font-size:1.05rem;font-weight:bold}
+h1,h2,p{margin:0}h1{font-size:clamp(1rem,3vw,1.35rem)}h2{font-size:1.25rem}
+.kicker,.muted,footer{color:var(--muted);font-size:.875rem}
+.intro{margin-block:28px 20px;max-width:780px}.intro h2{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.35}.intro>p{margin-top:8px}
+.notice{background:var(--warn);color:var(--warn-text);padding:12px;border-radius:10px;font-size:.89rem}
+.controls{margin-block:16px;justify-content:flex-start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,24px);min-width:0;box-shadow:0 12px 30px #152c3010}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card h2{margin-bottom:16px}
+label{font-weight:bold;font-size:.94rem}
+button,select,input{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px}
+button{cursor:pointer} button:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible,.table-wrap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#mock-code{display:block;width:100%;margin-block:8px;font-size:1.3rem;letter-spacing:1px;direction:ltr;text-align:start}
+#mock-code[aria-invalid=true]{border:2px solid var(--bad)}
+.slots{display:flex;gap:6px;max-width:100%;margin-block:16px}
+.slot{display:grid;place-items:center;min-width:0;flex:1;aspect-ratio:1;max-width:44px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-size:clamp(.85rem,3vw,1.1rem);font-family:ui-monospace,monospace}
+.status{margin-block:12px;font-weight:bold;min-height:1.6em}.ready{color:var(--good)}.error{color:var(--bad)}
+.examples{display:flex;gap:8px;flex-wrap:wrap}.examples button{font-size:.84rem;min-height:44px}
+.metric{display:flex;flex-direction:column;gap:5px;border-bottom:1px solid var(--line);padding-block:14px}
+.metric>output{font-size:1.45rem;font-weight:bold;text-align:start;overflow-wrap:anywhere;font-family:ui-monospace,monospace}
+.note{padding:12px;background:var(--note);border-radius:10px;font-size:.86rem;margin-top:16px}
+.metric+.muted{margin-top:16px}
+.suite{margin-top:16px}.suite-heading h2{margin:0}.suite-heading{margin-bottom:16px}
+#score{font-weight:bold;color:var(--good)}
+.table-wrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;min-width:520px;text-align:start}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);font-size:.86rem} th{background:var(--bg)} td code{font-size:.95rem;white-space:nowrap;unicode-bidi:isolate}
+tbody tr:last-child td{border-bottom:0}.fixture-btn{border:0;background:none;color:var(--accent);padding:7px;text-decoration:underline;text-underline-offset:2px}
+footer{padding-block:22px}
+@media(max-width:720px){.cards{grid-template-columns:1fr}}
+@media(max-width:360px){.slot{border-radius:5px;max-width:33px}.slots{gap:4px}}
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><div class="logo" aria-hidden="true">01</div><div><div class="kicker" data-i18n="kicker">آزمایشگاه کوچک فرانت‌اند</div><h1>RTL Code Contract</h1></div></div>
+      <button id="language" type="button" lang="en">English</button>
+    </header>
+    <section class="intro">
+      <h2 data-i18n="headline">کدها فقط عدد نیستند.</h2>
+      <p data-i18n="intro">نمونه‌های ساختگی را از دید یک فرم راست‌چین، اعتبارسنجی ASCII و قرارداد نهایی API مقایسه کنید.</p>
+      <p class="notice" data-i18n="notice">فقط کدهای آزمایشی؛ هرگز از کد واقعی پیامک، رمز یا کد ورود استفاده نکنید. داده‌ها فقط در همین تب‌اند.</p>
+    </section>
+    <div class="controls">
+      <label for="width" data-i18n="length">طول مورد انتظار</label>
+      <select id="width" dir="ltr"><option>4</option><option selected>6</option><option>8</option></select>
+      <button id="reset" type="button" data-i18n="reset">پاک کردن</button>
+    </div>
+    <div class="cards">
+      <section class="card" aria-labelledby="entry-heading">
+        <h2 id="entry-heading" data-i18n="entry">ورودی آزمایشی</h2>
+        <label for="mock-code" data-i18n="codeLabel">پیش‌نویس ساختگی</label>
+        <input id="mock-code" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" dir="ltr" aria-describedby="hint state" placeholder="۰۱۲۳۴۵">
+        <p id="hint" class="muted" data-i18n="hint">اعداد فارسی، عربی و لاتین؛ فاصله و خط تیره پذیرفته می‌شود. هیچ ارسال خودکاری انجام نمی‌شود.</p>
+        <div class="slots" id="slots" dir="ltr" aria-hidden="true"></div>
+        <p id="state" class="status" role="status" aria-live="polite"></p>
+        <div id="examples" class="examples" aria-label="Synthetic fixtures"></div>
+      </section>
+      <section class="card" aria-labelledby="compare-heading">
+        <h2 id="compare-heading" data-i18n="compare">مقایسه قراردادها</h2>
+        <div class="metric"><span data-i18n="ascii">ورودی محدود به ASCII</span><output id="ascii" dir="ltr"></output></div>
+        <div class="metric"><span data-i18n="normalized">قرارداد ورودی بومی</span><output id="canonical" dir="ltr"></output></div>
+        <p class="muted" data-i18n="contractHint">کد کامل به‌صورت رشته تولید می‌شود، نه Number؛ صفر ابتدایی حفظ می‌شود. پیش‌نویس ناقص یا نامعتبر هیچ مقدار نهایی ندارد.</p>
+        <p class="note" data-i18n="noNative">این ابزار آزمایش احراز هویت نیست؛ ارسال پیامک، API، WebOTP و تکمیل خودکار دستگاه عمداً ندارد.</p>
+      </section>
+    </div>
+    <section class="card suite" aria-labelledby="suite-title">
+      <div class="suite-heading"><div><h2 id="suite-title" data-i18n="suite">ماتریس آزمون</h2><p class="muted" data-i18n="suiteDesc">نمونه‌ها ساختگی هستند. روی هر ردیف کلیک کنید تا در فرم بالا مشاهده شود.</p></div><output id="score"></output></div>
+      <div class="table-wrap" role="region" aria-labelledby="suite-title" tabindex="0">
+        <table>
+          <thead><tr><th scope="col" data-i18n="test">آزمایش</th><th scope="col" data-i18n="sample">نمونه</th><th scope="col">ASCII</th><th scope="col" data-i18n="contract">قرارداد</th><th scope="col" data-i18n="result">نتیجه</th></tr></thead>
+          <tbody id="matrix"></tbody>
+        </table>
+      </div>
+      <button type="button" id="download" data-i18n="download">دانلود گزارش نمونه‌ها (JSON)</button>
+    </section>
+    <footer><span data-i18n="footer">بدون سرور، بدون ذخیره‌سازی محلی، بدون جمع‌آوری اطلاعات.</span><span>v0.1.0 / synthetic QA</span></footer>
+  </main>
+  <script type="module">                       
+                                                                                         
+                  
+                         
+                           
+                     
+ 
+                   
+             
+                
+                          
+                         
+ 
+
+function asAsciiDigit(char        )                {
+  const cp = char.codePointAt(0);
+  if (cp === undefined || [...char].length !== 1) return null;
+  for (const zero of [0x30, 0x660, 0x6f0]) {
+    if (cp >= zero && cp <= zero + 9) return String(cp - zero);
+  }
+  return null;
+}
+
+/** One bounded mock-code draft: accepted separators are ASCII space/hyphen only. */
+function assess(input        , width       )         {
+  let digits = '';
+  for (const char of input) {
+    if (char === ' ' || char === '-') continue;
+    const digit = asAsciiDigit(char);
+    if (digit === null) return { status: 'invalid-character', canonical: null, digitCount: digits.length };
+    digits += digit;
+  }
+  if (digits.length === 0) return { status: 'empty', canonical: null, digitCount: 0 };
+  if (digits.length > width) return { status: 'overlength', canonical: null, digitCount: digits.length };
+  if (digits.length < width) return { status: 'partial', canonical: null, digitCount: digits.length };
+  return { status: 'ready', canonical: digits, digitCount: digits.length };
+}
+
+function asciiOnly(input        , width       )                {
+  return new RegExp(`^[0-9]{${width}}$`).test(input) ? input : null;
+}
+
+function fixtures(width       )            {
+  const expected = '01234567'.slice(0, width);
+  const localize = (start        ) => [...expected].map(digit => String.fromCodePoint(start + Number(digit))).join('');
+  const fa = localize(0x6f0), ar = localize(0x660);
+  return [
+    { id: 'plain', input: expected, expected, status: 'ready' },
+    { id: 'persian', input: fa, expected, status: 'ready' },
+    { id: 'arabic', input: ar, expected, status: 'ready' },
+    { id: 'mixed', input: expected.slice(0, 1) + fa[1] + ar.slice(2), expected, status: 'ready' },
+    { id: 'grouped', input: fa.slice(0, width / 2) + '-' + ar.slice(width / 2), expected, status: 'ready' },
+    { id: 'spaces', input: ' ' + fa + ' ', expected, status: 'ready' },
+    { id: 'short', input: fa.slice(0, -1), expected: null, status: 'partial' },
+    { id: 'long', input: fa + '۹', expected: null, status: 'overlength' },
+    { id: 'letter', input: fa + 'A', expected: null, status: 'invalid-character' },
+    { id: 'bidi', input: fa.slice(0, 2) + '\u202e' + fa.slice(2), expected: null, status: 'invalid-character' },
+    { id: 'fullwidth', input: localize(0xff10), expected: null, status: 'invalid-character' },
+  ];
+}
+
+
+const strings = {
+ fa: {
+  kicker:'آزمایشگاه کوچک فرانت‌اند',headline:'کدها فقط عدد نیستند.',intro:'نمونه‌های ساختگی را از دید یک فرم راست‌چین، اعتبارسنجی ASCII و قرارداد نهایی API مقایسه کنید.',
+  notice:'فقط کدهای آزمایشی؛ هرگز از کد واقعی پیامک، رمز یا کد ورود استفاده نکنید. داده‌ها فقط در همین تب‌اند.',
+  length:'طول مورد انتظار', reset:'پاک کردن',entry:'ورودی آزمایشی',codeLabel:'پیش‌نویس ساختگی',
+  hint:'اعداد فارسی، عربی و لاتین؛ فاصله و خط تیره پذیرفته می‌شود. هیچ ارسال خودکاری انجام نمی‌شود.',
+  compare:'مقایسه قراردادها',ascii:'ورودی محدود به ASCII',normalized:'قرارداد ورودی بومی',
+  contractHint:'کد کامل به‌صورت رشته تولید می‌شود، نه Number؛ صفر ابتدایی حفظ می‌شود. پیش‌نویس ناقص یا نامعتبر هیچ مقدار نهایی ندارد.',
+  noNative:'این ابزار آزمایش احراز هویت نیست؛ ارسال پیامک، API، WebOTP و تکمیل خودکار دستگاه عمداً ندارد.',
+  suite:'ماتریس آزمون',suiteDesc:'روی نام هر نمونه کلیک کنید تا در فرم بالا مشاهده شود.',test:'آزمایش',sample:'نمونه',contract:'قرارداد',result:'نتیجه',
+  download:'دانلود گزارش نمونه‌ها (JSON)',footer:'بدون سرور، بدون ذخیره‌سازی محلی، بدون جمع‌آوری اطلاعات.',
+  plain:'لاتین',persian:'فارسی',arabic:'عربی',mixed:'ترکیبی',grouped:'خط تیره',spaces:'فاصله',short:'ناقص',long:'طول اضافی',letter:'حرف لاتین',bidi:'علامت تغییر جهت',fullwidth:'اعداد تمام‌عرض',
+  empty:'آماده ورود نمونه',composing:'در حال ورود',partial:'پیش‌نویس ناقص','ready':'کامل؛ بدون ارسال','invalid-character':'نویسه خارج از قرارداد',overlength:'تعداد رقم بیش از حد',
+  pass:'قبول',fail:'رد',notAvailable:'—',examples:'نمونه‌های ساختگی',language:'English'
+ },
+ en: {
+  kicker:'A small frontend QA lab',headline:'Codes are not numbers.',intro:'Compare synthetic verification-code drafts across an RTL form, an ASCII-only validator, and a canonical string contract.',
+  notice:'Use synthetic test codes only. Never enter a real SMS code, password, or login code. Drafts remain in this tab.',
+  length:'Expected length',reset:'Clear draft',entry:'Fixture editor',codeLabel:'Synthetic code draft',
+  hint:'Accepts Persian, Arabic-Indic and ASCII digits, ASCII spaces and hyphens. Nothing submits automatically.',
+  compare:'Compare contracts',ascii:'ASCII-only validator',normalized:'Localized input contract',
+  contractHint:'The complete code is a string, not a Number; leading zeroes survive. Incomplete or invalid drafts have no payload.',
+  noNative:'Not an authentication tool. No SMS, API, WebOTP, or device autofill integrations are implemented.',
+  suite:'Test matrix',suiteDesc:'Select a fixture name to inspect its draft above.',test:'Check',sample:'Sample',contract:'Contract',result:'Result',
+  download:'Download fixture report (JSON)',footer:'No server dependency, persistent storage, or analytics.',
+  plain:'ASCII',persian:'Persian',arabic:'Arabic-Indic',mixed:'Mixed digits',grouped:'Hyphen',spaces:'Spaces',short:'Too short',long:'Too long',letter:'Letter',bidi:'Bidi override',fullwidth:'Fullwidth',
+  empty:'Ready for a sample',composing:'Editing in progress',partial:'Incomplete draft',ready:'Complete; not submitted','invalid-character':'Unsupported character',overlength:'Too many digits',
+  pass:'Pass',fail:'Fail',notAvailable:'—',examples:'Synthetic fixtures',language:'فارسی'
+ }
+}         ;
+                                 
+                                   
+let locale       = 'fa';
+function element                       (id        )    {
+ const target = document.getElementById(id);
+ if (!target) throw new Error('Missing element ' + id);
+ return target     ;
+}
+const code = element                  ('mock-code');
+const size = element                   ('width');
+let composing = false;
+function text(key     ) { return strings[locale][key]; }
+function width()        { return Number(size.value)         ; }
+function make                                       (tag   , value         )                           {
+ const node = document.createElement(tag); if (value !== undefined) node.textContent = value; return node;
+}
+function visibleSample(input        ) { return input.replace(/\u202e/g, '[U+202E]').replace(/ /g, '␣'); }
+function updateDraft() {
+ if (composing) return;
+ const result = assess(code.value, width());
+ const invalid = result.status === 'invalid-character' || result.status === 'overlength';
+ code.setAttribute('aria-invalid', String(invalid));
+ const state = element('state'); state.textContent = text(result.status);
+ state.className = 'status ' + (invalid ? 'error' : result.status === 'ready' ? 'ready' : '');
+ element('ascii').textContent = asciiOnly(code.value, width()) ?? text('notAvailable');
+ element('canonical').textContent = result.canonical ?? text('notAvailable');
+ element('canonical').dataset.status = result.status;
+ const slots = element('slots'); slots.replaceChildren();
+ for (let i=0; i<width(); i++) {
+   const slot = make('span', result.canonical?.[i] ?? '·');
+   slot.className = 'slot'; slots.append(slot);
+ }
+}
+function selectFixture(input        ) { code.value = input; updateDraft(); code.focus(); }
+function fixtureReport() {
+ return fixtures(width()).map(fixture => {
+   const actual = assess(fixture.input, width());
+   const ascii = asciiOnly(fixture.input, width());
+   return { id: fixture.id, fixture: fixture.input, expected: fixture.expected, expectedStatus: fixture.status,
+     canonical: actual.canonical, status: actual.status, asciiOnly: ascii,
+     passed: actual.canonical === fixture.expected && actual.status === fixture.status };
+ });
+}
+function renderMatrix() {
+ const records = fixtureReport();
+ const table = element('matrix'); table.replaceChildren();
+ const examples = element('examples'); examples.replaceChildren(); examples.setAttribute('aria-label', text('examples'));
+ for (const row of records) {
+   const fixtureName = text(row.id       );
+   const button = make('button', fixtureName); button.type = 'button'; button.className = 'fixture-btn';
+   button.addEventListener('click', () => selectFixture(row.fixture));
+   const tr = make('tr'); const nameCell = make('th'); nameCell.scope = 'row'; nameCell.append(button); tr.append(nameCell);
+   for (const value of [visibleSample(row.fixture), row.asciiOnly ?? '—', row.canonical ?? '—']) {
+     const td = make('td'); const valueNode=make('code', value); valueNode.dir='ltr'; td.append(valueNode); tr.append(td);
+   }
+   const verdict=make('td',text(row.passed?'pass':'fail')); verdict.className=row.passed?'ready':'error';
+   tr.append(verdict); table.append(tr);
+   if (['plain','persian','mixed','long'].includes(row.id)) {
+     const example=make('button',fixtureName); example.type='button'; example.addEventListener('click',()=>selectFixture(row.fixture)); examples.append(example);
+   }
+ }
+ element('score').textContent=records.filter(row=>row.passed).length+'/'+records.length;
+}
+function translate() {
+ document.documentElement.lang=locale; document.documentElement.dir=locale==='fa'?'rtl':'ltr';
+ for(const item of document.querySelectorAll             ('[data-i18n]')) item.textContent=text(item.dataset.i18n       );
+ const language=element('language'); language.textContent=text('language'); language.lang=locale==='fa'?'en':'fa';
+ code.placeholder=fixtures(width())[1].input;
+ updateDraft(); renderMatrix();
+}
+code.addEventListener('input',updateDraft);
+code.addEventListener('compositionstart',()=>{
+ composing=true;
+ code.setAttribute('aria-invalid','false');
+ const state=element('state'); state.textContent=text('composing'); state.className='status';
+ for(const id of ['ascii','canonical']) element(id).textContent=text('notAvailable');
+ element('canonical').dataset.status='composing';
+ for(const slot of element('slots').children) slot.textContent='·';
+});
+code.addEventListener('compositionend',()=>{ composing=false; updateDraft(); });
+size.addEventListener('change',()=> { translate(); });
+element('reset').addEventListener('click',()=>selectFixture(''));
+element('language').addEventListener('click',()=>{ locale=locale==='fa'?'en':'fa'; translate(); });
+element('download').addEventListener('click',()=>{
+ // This report intentionally contains only bundled synthetic fixtures, never the user's draft.
+ const blob=new Blob([JSON.stringify({ version:1, synthetic:true, width:width(), results:fixtureReport() },null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob); const a=make('a'); a.href=url; a.download='rtl-code-fixtures.json'; a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+translate();
+</script>
+</body>
+</html>

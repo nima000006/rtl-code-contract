@@ -1,0 +1,12 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { stripTypeScriptTypes } from 'node:module';
+const read = (file) => readFile(new URL('../'+file,import.meta.url),'utf8');
+const [html, css, core, main] = await Promise.all(['src/index.html','src/style.css','src/contract.ts','src/main.ts'].map(read));
+const entry=main.replace(/^import[^\n]*'\.\/contract\.ts';\r?\n/, '');
+if (entry===main) throw new Error('Expected local contract import');
+const code=stripTypeScriptTypes(core.replace(/^export /gm,'')+'\n'+entry);
+if (/<\/script/i.test(code)) throw new Error('Unexpected script tag in bundle');
+const result=html.replace('/*STYLE*/',()=>css).replace('/*APP*/',()=>code);
+await mkdir(new URL('../dist',import.meta.url),{recursive:true});
+await writeFile(new URL('../dist/index.html',import.meta.url),result);
+console.log('Built standalone dist/index.html:',Buffer.byteLength(result),'bytes');
